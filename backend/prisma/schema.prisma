@@ -1,0 +1,19 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Approvisionnement {
+  id           Int      @id @default(autoincrement())
+  reference    String
+  date         DateTime
+  fournisseur  String
+  montantTotal Float
+  statut       String
+  articles     String    // JSON string (simple)
+  createdAt    DateTime  @default(now())
+}
